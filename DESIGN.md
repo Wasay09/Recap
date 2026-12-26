@@ -1,10 +1,10 @@
-# PulseBrief — Design & Motion Rules
+# Recap — Design & Motion Rules
 
-Distilled from `.agents/skills/emil-design-eng/`, `.agents/skills/apple-design/`, and `.agents/references/` for a lightweight Cluely-style desktop HUD running on Tauri v2 + Svelte 5.
+Distilled from `.agents/skills/emil-design-eng/`, `.agents/skills/apple-design/`, and `.agents/references/` for a lightweight, **light see-through Cluely-style** desktop HUD (`520 × 620`) running on Tauri v2 + Svelte 5.
 
 ## Core Design Principles
 
-1. **Translucent glass hierarchy (Apple Materials):** Keep the HUD surface translucent (`backdrop-filter` + OS vibrancy) with a crisp 1px top highlight edge catching light. Never stack multiple light translucent panels where legibility collapses; raise contrast on text over blur.
+1. **Light translucent glass hierarchy (Apple Materials + Cluely feel):** Keep the HUD surface airy and see-through (`--glass-opacity: 0.62`, `backdrop-filter: blur(18px)` + macOS `Popover` vibrancy forced to `Theme::Light`) with a calm **Mist & Periwinkle-Slate** palette and crisp specular top edge. Never stack heavy opaque or dark surfaces; keep slate-ink contrast legible over light frosted glass.
 2. **Typography:** Use the platform system font stack (`-apple-system`, `Segoe UI`, `system-ui`). Tighten tracking on large headings (`-0.02em`), keep body near `0`, cap long reading blocks near `65ch`, and use `font-variant-numeric: tabular-nums` on badges, counts, and metrics so numbers never jitter.
 3. **Edge-case polish:** Always `flex-shrink: 0` on dots/avatars/icons, switch relative timestamps (`"3d ago"`) to absolute dates after a week, and pluralize counts properly.
 4. **Simplicity, not minimalism:** Show the common path first (e.g., email + Sign in with Microsoft) and tuck developer overrides one level deeper (`<details>`).
@@ -26,7 +26,7 @@ Distilled from `.agents/skills/emil-design-eng/`, `.agents/skills/apple-design/`
    - Origin-aware popovers use `transform-origin` anchored to their trigger (modals stay centered).
    - Use CSS transitions (interruptible) over `@keyframes` for dynamic/rapidly toggled UI.
    - If a crossfade feels harsh, bridge it with subtle `filter: blur(2px)` (always `< 20px`).
-5. **Performance budget (matches PulseBrief efficiency goal):**
+5. **Performance budget (matches Recap efficiency goal):**
    - Animate `transform` and `opacity` (skip layout/paint).
    - Never mutate inheritable CSS variables on large parents during drags — write `transform` directly on the element.
    - Add `will-change: transform` only after measuring a real shift or dropped frame.

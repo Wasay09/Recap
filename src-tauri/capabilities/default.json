@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Minimal permissions for PulseBrief floating overlay",
+  "description": "Minimal permissions for Recap floating overlay",
   "windows": ["main"],
   "permissions": [
     "core:default",

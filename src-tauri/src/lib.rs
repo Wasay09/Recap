@@ -25,9 +25,9 @@ use tauri::{
 };
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
 
-const EXPANDED_W: f64 = 430.0;
+const EXPANDED_W: f64 = 520.0;
 const EXPANDED_H: f64 = 620.0;
-const PILL_W: f64 = 148.0;
+const PILL_W: f64 = 136.0;
 const PILL_H: f64 = 40.0;
 
 struct AppState {
@@ -304,15 +304,18 @@ fn disconnect_ms(state: State<'_, AppState>) -> Result<AppSettings, String> {
 }
 
 fn apply_native_glass(win: &WebviewWindow) {
+    // Force light appearance so macOS/Windows native glass stays bright, airy & Cluely-like
+    // even when the OS is in Dark Mode.
+    let _ = win.set_theme(Some(tauri::Theme::Light));
     #[cfg(target_os = "macos")]
     {
         use window_vibrancy::{apply_vibrancy, NSVisualEffectMaterial};
-        let _ = apply_vibrancy(win, NSVisualEffectMaterial::HudWindow, None, Some(18.0));
+        let _ = apply_vibrancy(win, NSVisualEffectMaterial::Popover, None, Some(20.0));
     }
     #[cfg(target_os = "windows")]
     {
         use window_vibrancy::apply_acrylic;
-        let _ = apply_acrylic(win, Some((14, 18, 28, 175)));
+        let _ = apply_acrylic(win, Some((242, 245, 251, 155)));
     }
 }
 
@@ -329,13 +332,13 @@ fn toggle_window_visibility(app: &AppHandle) {
 }
 
 fn setup_tray(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
-    let toggle_item = MenuItem::with_id(app, "toggle", "Show / Hide PulseBrief", true, None::<&str>)?;
-    let quit_item = MenuItem::with_id(app, "quit", "Quit PulseBrief", true, None::<&str>)?;
+    let toggle_item = MenuItem::with_id(app, "toggle", "Show / Hide Recap", true, None::<&str>)?;
+    let quit_item = MenuItem::with_id(app, "quit", "Quit Recap", true, None::<&str>)?;
     let menu = Menu::with_items(app, &[&toggle_item, &quit_item])?;
 
     let mut builder = TrayIconBuilder::new()
         .menu(&menu)
-        .tooltip("PulseBrief — Cmd/Ctrl+Shift+Space")
+        .tooltip("Recap — Cmd/Ctrl+Shift+Space")
         .on_menu_event(|app, event| match event.id.as_ref() {
             "toggle" => toggle_window_visibility(app),
             "quit" => app.exit(0),
@@ -379,7 +382,7 @@ pub fn run() {
         )
         .setup(move |app| {
             let data_dir = app.path().app_data_dir()?;
-            let db_path = data_dir.join("pulsebrief.sqlite");
+            let db_path = data_dir.join("recap.sqlite");
             let db = Database::open(&db_path)?;
             app.manage(AppState {
                 db,
@@ -416,5 +419,5 @@ pub fn run() {
             disconnect_ms,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running PulseBrief");
+        .expect("error while running Recap");
 }

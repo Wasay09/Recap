@@ -1,4 +1,4 @@
-# PulseBrief — Workspace Router
+# Recap — Workspace Router
 
 Lightweight, **100% free (\$0)**, Cluely-style transparent desktop HUD for project managers (Outlook & Microsoft Teams), built with **Tauri v2 + Rust + Svelte 5**.
 

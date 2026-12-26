@@ -24,7 +24,7 @@
 
   let brief = $state<CatchupBrief | null>(null);
   let settings = $state<AppSettings>({
-    opacity: 0.82,
+    opacity: 0.62,
     always_on_top: true,
     away_threshold_minutes: 30,
     sync_on_wake: true,

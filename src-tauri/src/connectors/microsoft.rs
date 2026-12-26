@@ -16,7 +16,7 @@ use uuid::Uuid;
 
 const GRAPH_BASE: &str = "https://graph.microsoft.com/v1.0";
 
-/// Public Microsoft Entra ID (Application Client ID) for official PulseBrief builds.
+/// Public Microsoft Entra ID (Application Client ID) for official Recap builds.
 /// Register ONE free public-client app in Microsoft Entra Admin Center ($0 forever),
 /// enable "Allow public client flows", add redirect URI `http://127.0.0.1`, and paste
 /// the Client ID here once before shipping. End users will ONLY ever enter their email.
@@ -117,7 +117,7 @@ pub async fn begin_email_pkce_flow(
 
     let client_id = resolve_client_id(override_client_id).ok_or_else(|| {
         "Microsoft requires one free app registration before sign-in works. \
-         For a public release, paste PulseBrief's single free Entra App ID once into \
+         For a public release, paste Recap's single free Entra App ID once into \
          DEFAULT_MS_CLIENT_ID (so users never see it). To test right now, expand \
          Advanced below and paste a free Client ID."
             .to_string()
@@ -208,15 +208,18 @@ async fn handle_oauth_callback(
         .unwrap_or("/");
 
     let respond = |ok: bool, msg: &str| {
-        let color = if ok { "#38e8d6" } else { "#ff6b6b" };
+        let color = if ok { "#2b7a6e" } else { "#b34b5e" };
         let html = format!(
             "<!doctype html><html><body style=\"font-family:-apple-system,system-ui,sans-serif;\
-             background:#0d111d;color:#f7f9ff;display:flex;align-items:center;justify-content:center;\
-             height:100vh;margin:0\"><div style=\"text-align:center;max-width:420px;padding:24px;\
-             border:1px solid rgba(255,255,255,0.14);border-radius:16px;background:rgba(255,255,255,0.05)\">\
+             background:linear-gradient(155deg,#f4f6fb 0%,#e6ebf5 100%);color:#1b2434;\
+             display:flex;align-items:center;justify-content:center;height:100vh;margin:0\">\
+             <div style=\"text-align:center;max-width:420px;padding:28px;\
+             border:1px solid rgba(255,255,255,0.85);border-radius:18px;\
+             background:rgba(255,255,255,0.72);backdrop-filter:blur(16px);\
+             box-shadow:0 12px 32px rgba(27,36,52,0.08)\">\
              <div style=\"width:12px;height:12px;border-radius:50%;background:{color};margin:0 auto 12px\"></div>\
-             <h2 style=\"margin:0 0 8px;font-size:18px\">PulseBrief</h2>\
-             <p style=\"margin:0;color:rgba(203,213,235,0.85);font-size:14px\">{msg}</p></div></body></html>"
+             <h2 style=\"margin:0 0 8px;font-size:18px;letter-spacing:-0.02em\">Recap</h2>\
+             <p style=\"margin:0;color:#3d4960;font-size:14px;line-height:1.45\">{msg}</p></div></body></html>"
         );
         format!(
             "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
@@ -284,7 +287,7 @@ async fn handle_oauth_callback(
 
     let email = fetch_profile_email(&client, access_token).await;
     let _ = stream
-        .write_all(respond(true, "Connected! You can close this tab and return to PulseBrief.").as_bytes())
+        .write_all(respond(true, "Connected! You can close this tab and return to Recap.").as_bytes())
         .await;
 
     Ok(AuthPollResult {
@@ -350,7 +353,7 @@ pub async fn start_device_code_flow(
         message: body
             .get("message")
             .and_then(|v| v.as_str())
-            .unwrap_or("Open the link and enter the code to authorize PulseBrief.")
+            .unwrap_or("Open the link and enter the code to authorize Recap.")
             .to_string(),
     })
 }

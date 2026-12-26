@@ -1,12 +1,12 @@
 [package]
-name = "pulsebrief"
+name = "recap"
 version = "0.1.0"
 description = "Lightweight zero-cost AI catch-up HUD for project managers (Outlook & Microsoft Teams)"
-authors = ["PulseBrief Contributors"]
+authors = ["Recap Contributors"]
 edition = "2021"
 
 [lib]
-name = "pulsebrief_lib"
+name = "recap_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

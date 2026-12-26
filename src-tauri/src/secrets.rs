@@ -1,6 +1,6 @@
 use keyring::Entry;
 
-const SERVICE: &str = "com.pulsebrief.desktop";
+const SERVICE: &str = "com.recap.desktop";
 
 pub const KEY_GEMINI: &str = "gemini_api_key";
 pub const KEY_GROQ: &str = "groq_api_key";

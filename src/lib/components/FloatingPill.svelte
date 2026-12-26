@@ -63,9 +63,9 @@
   role="button"
   tabindex="0"
   aria-label={attentionCount > 0
-    ? `Open PulseBrief, ${formatCount(attentionCount, "urgent item")}`
-    : "Open PulseBrief, all caught up"}
-  title="Click to open PulseBrief · Drag to move"
+    ? `Open Recap, ${formatCount(attentionCount, "urgent item")}`
+    : "Open Recap, all caught up"}
+  title="Click to open Recap · Drag to move"
   onpointerdown={onPointerDown}
   onpointermove={onPointerMove}
   onpointerup={onPointerUp}
@@ -76,7 +76,7 @@
     <span
       style="font-size:12px;font-weight:600;letter-spacing:-0.01em;white-space:nowrap;"
     >
-      PulseBrief
+      Recap
     </span>
   </div>
   {#if attentionCount > 0}

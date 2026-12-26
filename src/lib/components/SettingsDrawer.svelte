@@ -32,7 +32,7 @@
   } = $props();
 
   let draft = $state<AppSettings>({
-    opacity: 0.82,
+    opacity: 0.62,
     always_on_top: true,
     away_threshold_minutes: 30,
     sync_on_wake: true,
@@ -247,7 +247,7 @@
   </div>
 
   <p class="helper-note">
-    Microsoft requires a one-time browser approval for security — PulseBrief only requests
+    Microsoft requires a one-time browser approval for security — Recap only requests
     read-only access and stores your session in the OS Keychain.
   </p>
 
@@ -258,7 +258,7 @@
     <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
       <p class="helper-note">
         {#if draft.ms_builtin_client_configured}
-          Official PulseBrief App ID is built in — leave blank unless using your own registration.
+          Official Recap App ID is built in — leave blank unless using your own registration.
         {:else}
           Dev build: paste a free Entra Public Client ID once here (or into
           <code>DEFAULT_MS_CLIENT_ID</code> before release so users never see this).
@@ -345,7 +345,7 @@
         Unloads immediately after summarizing to keep RAM low.
       {:else}
         Optional: install Ollama free & run <code>ollama pull qwen2.5:3b</code>.
-        Until then, PulseBrief uses free BYOK or built-in instant Rust rules.
+        Until then, Recap uses free BYOK or built-in instant Rust rules.
       {/if}
     </p>
   </div>
@@ -394,8 +394,8 @@
     <span>Glass Opacity ({Math.round(draft.opacity * 100)}%)</span>
     <input
       type="range"
-      min="0.45"
-      max="0.95"
+      min="0.28"
+      max="0.92"
       step="0.02"
       bind:value={draft.opacity}
       oninput={() => onOpacityPreview(draft.opacity)}

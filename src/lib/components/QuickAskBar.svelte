@@ -34,7 +34,7 @@
     </div>
   {/if}
   {#if errorMsg}
-    <div class="ask-answer" style="border-color:rgba(255,107,107,0.4);color:#ffc2c2;">
+    <div class="ask-answer error-inline">
       {errorMsg}
     </div>
   {/if}

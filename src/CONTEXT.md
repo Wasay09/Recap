@@ -1,6 +1,6 @@
 # src/ - Svelte 5 Transparent HUD & Floating Pill
 
-One job: render PulseBrief's translucent overlay, collapsible floating pill, brief tabs, quick ask bar, and settings drawer.
+One job: render Recap's light see-through overlay, collapsible floating pill, brief tabs, quick ask bar, and settings drawer.
 
 ## Inputs
 - Reference (every change): `../DESIGN.md`

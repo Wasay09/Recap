@@ -146,7 +146,7 @@ pub async fn answer_follow_up(
         .join("\n");
 
     let prompt = format!(
-        "You are PulseBrief, a concise assistant for a project manager. Answer the question in 2-3 sentences strictly from these messages:\n\n{context}\n\nQuestion: {question}"
+        "You are Recap, a concise assistant for a project manager. Answer the question in 2-3 sentences strictly from these messages:\n\n{context}\n\nQuestion: {question}"
     );
 
     let ai_answer = match settings.ai_mode {
@@ -254,7 +254,7 @@ fn build_synthesis_prompt(items: &[SourceItem], away_label: &str) -> String {
         .join("\n");
 
     format!(
-        "You are PulseBrief, an ultra-concise catch-up agent for a busy project manager returning after {away_label}. \
+        "You are Recap, an ultra-concise catch-up agent for a busy project manager returning after {away_label}. \
 Write a single crisp 2-sentence executive summary covering what they missed, the top blocker/decision, and what needs immediate attention. \
 Do not use markdown headers or bullet lists.\n\nMessages:\n{digest}"
     )

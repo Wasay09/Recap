@@ -25,7 +25,7 @@
 <header class="hud-header" data-tauri-drag-region>
   <div class="brand-group" data-tauri-drag-region>
     <span class="pulse-dot" data-tauri-drag-region></span>
-    <span class="brand-title" data-tauri-drag-region>PulseBrief</span>
+    <span class="brand-title" data-tauri-drag-region>Recap</span>
     {#if awayLabel}
       <span class="away-pill" data-tauri-drag-region>{awayLabel}</span>
     {/if}

@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "PulseBrief",
+  "productName": "Recap",
   "version": "0.1.0",
-  "identifier": "com.pulsebrief.desktop",
+  "identifier": "com.recap.desktop",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -14,8 +14,8 @@
     "windows": [
       {
         "label": "main",
-        "title": "PulseBrief",
-        "width": 430,
+        "title": "Recap",
+        "width": 520,
         "height": 620,
         "minWidth": 132,
         "minHeight": 38,

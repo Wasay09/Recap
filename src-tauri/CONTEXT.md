@@ -15,7 +15,7 @@ Do NOT load: `../src/app.css` or `../.agents/skills/emil-*` for backend-only cha
 3. Keep async Tauri commands returning `Result<T, String>`.
 
 ## Outputs
-- Verified Rust crate (`pulsebrief`) and Tauri bundle via `npm run tauri build`.
+- Verified Rust crate (`recap`) and Tauri bundle via `npm run tauri build`.
 
 ## Check
 Run `cargo check --offline --manifest-path src-tauri/Cargo.toml` — must report 0 errors and 0 warnings.
