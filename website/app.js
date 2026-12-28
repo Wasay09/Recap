@@ -1,47 +1,86 @@
 (() => {
-  const RELEASES_LATEST = "https://github.com/Wasay09/Recap/releases/latest";
+  const RELEASE_API = "https://api.github.com/repos/Wasay09/Recap/releases/latest";
+  const ACTIONS_URL = "https://github.com/Wasay09/Recap/actions";
 
-  // 1) Detect visitor OS so the main download button matches their device immediately.
+  function formatSize(bytes) {
+    if (!bytes || bytes <= 0) return "";
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  // Detect visitor OS so the main download button matches their device immediately.
   function detectOS() {
     const ua = navigator.userAgent || "";
-    const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    const platform =
+      (navigator.userAgentData && navigator.userAgentData.platform) ||
+      navigator.platform ||
+      "";
     const combined = `${platform} ${ua}`.toLowerCase();
 
     if (combined.includes("win")) {
       return {
         key: "windows",
         label: "Download for Windows",
-        meta: "Windows 10/11 installer (.msi / .exe) · Free, no terminal needed",
+        meta: "Windows 10/11 installer (.exe / .msi) · Direct download, no terminal needed",
       };
     }
     if (combined.includes("linux")) {
       return {
         key: "linux",
         label: "Download for Linux",
-        meta: "AppImage & .deb packages · Free, no terminal needed",
+        meta: "AppImage / .deb package · Direct download, no terminal needed",
       };
     }
     if (combined.includes("mac")) {
       return {
         key: "mac-arm",
         label: "Download for macOS",
-        meta: "macOS .dmg (Apple Silicon & Intel) · Free, drag to Applications & open",
+        meta: "macOS .dmg (Apple Silicon) · Direct download, drag to Applications & open",
       };
     }
     return {
       key: null,
       label: "Download Recap Free",
-      meta: "Choose macOS, Windows, or Linux below · No terminal needed",
+      meta: "Choose macOS, Windows, or Linux below · Direct download",
     };
+  }
+
+  function matchAssets(assets) {
+    const find = (pred) => assets.find((a) => pred((a.name || "").toLowerCase())) || null;
+    return {
+      "mac-arm": find((n) => n.endsWith(".dmg") && (n.includes("aarch64") || n.includes("arm64"))),
+      "mac-intel": find((n) => n.endsWith(".dmg") && (n.includes("x64") || n.includes("x86_64"))),
+      windows:
+        find((n) => n.endsWith(".exe") && n.includes("setup")) ||
+        find((n) => n.endsWith(".msi")) ||
+        find((n) => n.endsWith(".exe")),
+      linux: find((n) => n.endsWith(".appimage")) || find((n) => n.endsWith(".deb")),
+    };
+  }
+
+  function triggerDirectDownload(url, filename) {
+    const a = document.createElement("a");
+    a.href = url;
+    if (filename) a.download = filename;
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   }
 
   const detected = detectOS();
   const primaryBtn = document.getElementById("primary-download");
+  const bottomBtn = document.getElementById("bottom-download");
   const primaryLabel = document.getElementById("primary-download-label");
   const primaryMeta = document.getElementById("primary-download-meta");
+  const statusEl = document.getElementById("download-status");
+  const versionChip = document.querySelector(".version-chip");
+  const osPills = document.querySelectorAll(".os-pill");
 
-  if (primaryBtn && primaryLabel && primaryMeta) {
-    primaryBtn.href = RELEASES_LATEST;
+  let assetMap = {};
+  let releaseReady = false;
+  let releaseLoading = true;
+
+  if (primaryLabel && primaryMeta) {
     primaryLabel.textContent = detected.label;
     primaryMeta.textContent = detected.meta;
   }
@@ -51,7 +90,114 @@
     if (matchPill) matchPill.classList.add("detected");
   }
 
-  // 2) Interactive Recap HUD preview tabs (shows real-looking light glass cards).
+  function showStatus(html, isReady = false) {
+    if (!statusEl) return;
+    statusEl.innerHTML = html;
+    statusEl.classList.toggle("ready", isReady);
+    statusEl.hidden = false;
+  }
+
+  function handleDownloadClick(e, osKey) {
+    e.preventDefault();
+    const key = osKey || detected.key || "mac-arm";
+    const asset = assetMap[key];
+
+    if (asset && asset.browser_download_url) {
+      triggerDirectDownload(asset.browser_download_url, asset.name);
+      const sz = formatSize(asset.size);
+      showStatus(
+        `Downloading <strong>${asset.name}</strong>${sz ? ` (${sz})` : ""} directly to your device…`,
+        true
+      );
+      return;
+    }
+
+    if (releaseLoading) {
+      showStatus("Checking for the latest installer build — try again in a second.");
+      return;
+    }
+
+    if (releaseReady) {
+      showStatus(
+        "That platform installer is still finishing its build. Try another option or check back shortly."
+      );
+      return;
+    }
+
+    showStatus(
+      `Installers are being built automatically right now (usually ~10 minutes). Check back in a moment or view <a href="${ACTIONS_URL}" target="_blank" rel="noopener noreferrer">build status</a>.`
+    );
+  }
+
+  async function loadLatestRelease() {
+    try {
+      const resp = await fetch(RELEASE_API, {
+        headers: { Accept: "application/vnd.github+json" },
+      });
+      if (!resp.ok) {
+        releaseReady = false;
+        releaseLoading = false;
+        return;
+      }
+      const data = await resp.json();
+      const assets = Array.isArray(data.assets) ? data.assets : [];
+      if (data.tag_name && versionChip) {
+        versionChip.textContent = data.tag_name;
+      }
+
+      assetMap = matchAssets(assets);
+      releaseReady = Object.values(assetMap).some(Boolean);
+      releaseLoading = false;
+
+      // Wire direct binary URLs straight onto every pill & primary button
+      osPills.forEach((pill) => {
+        const key = pill.dataset.os;
+        const asset = assetMap[key];
+        if (asset && asset.browser_download_url) {
+          pill.href = asset.browser_download_url;
+          pill.setAttribute("download", asset.name);
+          const sz = formatSize(asset.size);
+          if (sz && !pill.textContent.includes("MB")) {
+            pill.textContent = `${pill.textContent.trim()} · ${sz}`;
+          }
+        } else {
+          pill.classList.add("unavailable");
+        }
+      });
+
+      const primaryAsset = detected.key ? assetMap[detected.key] : null;
+      if (primaryAsset && primaryAsset.browser_download_url) {
+        if (primaryBtn) {
+          primaryBtn.href = primaryAsset.browser_download_url;
+          primaryBtn.setAttribute("download", primaryAsset.name);
+        }
+        if (bottomBtn) {
+          bottomBtn.href = primaryAsset.browser_download_url;
+          bottomBtn.setAttribute("download", primaryAsset.name);
+        }
+        if (primaryMeta) {
+          const sz = formatSize(primaryAsset.size);
+          primaryMeta.textContent = `${primaryAsset.name}${sz ? ` · ${sz}` : ""} · Direct download, no terminal needed`;
+        }
+      }
+    } catch {
+      releaseLoading = false;
+    }
+  }
+
+  if (primaryBtn) {
+    primaryBtn.addEventListener("click", (e) => handleDownloadClick(e, detected.key));
+  }
+  if (bottomBtn) {
+    bottomBtn.addEventListener("click", (e) => handleDownloadClick(e, detected.key));
+  }
+  osPills.forEach((pill) => {
+    pill.addEventListener("click", (e) => handleDownloadClick(e, pill.dataset.os));
+  });
+
+  void loadLatestRelease();
+
+  // Interactive Recap HUD preview tabs (shows real-looking light glass cards).
   const TAB_CONTENT = {
     brief: `
       <div class="hud-headline">
@@ -131,7 +277,7 @@
   });
   renderTab("brief");
 
-  // 3) Interactive Minimize ("—") -> Floating Pill preview toggle.
+  // Interactive Minimize ("—") -> Floating Pill preview toggle.
   const hudWindow = document.getElementById("hud-preview");
   const pillPreview = document.getElementById("pill-preview");
   const minBtn = document.getElementById("demo-minimize");
