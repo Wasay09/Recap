@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recap — Return already caught up.</title>
+    <meta
+      name="description"
+      content="Recap floats over any app in light, see-through glass and summarizes every Outlook email and Teams message you missed while away. 100% free for macOS, Windows, and Linux."
+    />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Soft ambient mist backdrop matching Recap's calm palette (static, zero GPU loop) -->
+    <div class="ambient" aria-hidden="true">
+      <div class="mist-orb orb-a"></div>
+      <div class="mist-orb orb-b"></div>
+      <div class="mist-orb orb-c"></div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Recap home">
+        <img class="brand-icon" src="./icon.png" width="26" height="26" alt="" />
+        <span class="brand-name">Recap</span>
+        <span class="version-chip">v0.1.0</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <a class="nav-link" href="#examples">Examples</a>
+        <a
+          class="nav-link"
+          href="https://github.com/Wasay09/Recap"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+        <a class="nav-cta" href="#download">Download</a>
+      </nav>
+    </header>
+
+    <main id="top" class="page">
+      <!-- Hero -->
+      <section class="hero" id="download">
+        <div class="hero-copy">
+          <p class="eyebrow hero-dec">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Free downloadable app · No terminal needed
+          </p>
+
+          <h1 class="slogan hero-lead">Return already caught up.</h1>
+
+          <p class="subtitle hero-sub">
+            Recap floats over any tool in light, see-through glass and summarizes
+            every Outlook email and Teams message you missed while away —
+            private, tiny on CPU &amp; RAM, and 100% free.
+          </p>
+
+          <div class="download-zone hero-cta">
+            <a
+              id="primary-download"
+              class="btn-primary"
+              href="https://github.com/Wasay09/Recap/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+              <span id="primary-download-label">Download Recap Free</span>
+            </a>
+
+            <span class="download-meta" id="primary-download-meta">
+              Just install and open — works right away on desktop
+            </span>
+
+            <div class="os-pills" role="list" aria-label="All platforms">
+              <a
+                class="os-pill"
+                data-os="mac-arm"
+                href="https://github.com/Wasay09/Recap/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                macOS · Apple Silicon (.dmg)
+              </a>
+              <a
+                class="os-pill"
+                data-os="mac-intel"
+                href="https://github.com/Wasay09/Recap/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                macOS · Intel (.dmg)
+              </a>
+              <a
+                class="os-pill"
+                data-os="windows"
+                href="https://github.com/Wasay09/Recap/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Windows (.msi / .exe)
+              </a>
+              <a
+                class="os-pill"
+                data-os="linux"
+                href="https://github.com/Wasay09/Recap/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Linux (.AppImage / .deb)
+              </a>
+            </div>
+
+            <details class="install-note">
+              <summary>First-time open note (free unsigned build)</summary>
+              <p>
+                Recap is free and doesn't use paid signing certificates. On
+                <strong>macOS</strong>, right-click the app in Applications and
+                click <strong>Open</strong> once (or allow it in System Settings
+                → Privacy &amp; Security). On <strong>Windows</strong>, click
+                <strong>More info → Run anyway</strong>. After that, it opens
+                normally like any other app.
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Interactive Light-Glass HUD Preview -->
+        <div class="preview-stage hero-preview" aria-label="Interactive Recap preview">
+          <div class="preview-backdrop" aria-hidden="true">
+            <div class="mock-app-bar">
+              <span></span><span></span><span></span>
+              <span class="mock-url">project-board.app / sprint-14</span>
+            </div>
+            <div class="mock-lines">
+              <div class="mock-line w-70"></div>
+              <div class="mock-line w-92"></div>
+              <div class="mock-line w-58"></div>
+              <div class="mock-card-row">
+                <div></div>
+                <div></div>
+              </div>
+              <div class="mock-line w-82"></div>
+              <div class="mock-line w-46"></div>
+            </div>
+          </div>
+
+          <!-- Expanded Light Glass HUD -->
+          <div id="hud-preview" class="hud-window">
+            <div class="hud-head">
+              <div class="hud-brand">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span class="hud-title">Recap</span>
+                <span class="hud-away">14h 12m away</span>
+              </div>
+              <div class="hud-controls">
+                <button
+                  id="demo-minimize"
+                  class="hud-icon-btn"
+                  type="button"
+                  title="Try minimizing to floating pill"
+                  aria-label="Minimize preview to floating pill"
+                >
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                  >
+                    <path d="M5 12h14" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="hud-strip">
+              <div class="chip-row">
+                <span class="chip outlook">Outlook</span>
+                <span class="chip teams">Teams</span>
+                <span class="chip engine">Local AI · $0</span>
+              </div>
+              <span class="filtered-text">35 filtered</span>
+            </div>
+
+            <div class="hud-tabs" role="tablist" aria-label="Preview brief tabs">
+              <button
+                class="hud-tab active"
+                role="tab"
+                aria-selected="true"
+                data-tab="brief"
+                type="button"
+              >
+                Brief
+              </button>
+              <button
+                class="hud-tab"
+                role="tab"
+                aria-selected="false"
+                data-tab="attention"
+                type="button"
+              >
+                Attention
+                <span class="hud-badge">2</span>
+              </button>
+              <button
+                class="hud-tab"
+                role="tab"
+                aria-selected="false"
+                data-tab="key_points"
+                type="button"
+              >
+                Key Points
+              </button>
+            </div>
+
+            <div class="hud-content" id="hud-tab-panel" role="tabpanel">
+              <!-- Populated and switched cleanly via app.js -->
+            </div>
+
+            <div class="hud-ask">
+              <span class="hud-ask-placeholder">
+                Try clicking “—” above to collapse into the pill
+              </span>
+            </div>
+          </div>
+
+          <!-- Collapsed Floating Pill Preview -->
+          <button
+            id="pill-preview"
+            class="hud-pill"
+            type="button"
+            hidden
+            aria-label="Expand Recap preview"
+          >
+            <span class="hud-pill-left">
+              <span class="pulse-dot urgent" aria-hidden="true"></span>
+              <span>Recap</span>
+            </span>
+            <span class="hud-badge">2</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Concrete PM Examples -->
+      <section id="examples" class="examples" aria-labelledby="examples-heading">
+        <div class="section-head">
+          <h2 id="examples-heading">What Recap catches while you're away</h2>
+          <p>
+            Turns overnight threads, pings, and emails into a calm, prioritized
+            brief you can glance at over any tool.
+          </p>
+        </div>
+
+        <div class="example-grid">
+          <article class="example-card">
+            <div class="example-top">
+              <span class="chip teams">Teams · Blocker</span>
+              <span class="example-time">23m ago</span>
+            </div>
+            <h3>Flags urgent blockers before standup</h3>
+            <p>
+              “Checkout webhook retries are hitting 504 on staging. Backend needs
+              your call on holding QA sign-off by 24h.”
+            </p>
+          </article>
+
+          <article class="example-card">
+            <div class="example-top">
+              <span class="chip outlook">Outlook · Approval</span>
+              <span class="example-time">1h ago</span>
+            </div>
+            <h3>Pulls deadlines &amp; sign-offs to the top</h3>
+            <p>
+              “Finance needs confirmation on the $14,200 analytics contractor
+              extension before today’s noon cutoff.”
+            </p>
+          </article>
+
+          <article class="example-card">
+            <div class="example-top">
+              <span class="chip pill-chip">Floating Pill</span>
+              <span class="example-time">One click</span>
+            </div>
+            <h3>Tucks cleanly anywhere on screen</h3>
+            <p>
+              Hit minimize and Recap shrinks into a tiny draggable pill showing
+              your urgent count. Click it anytime to expand back.
+            </p>
+          </article>
+
+          <article class="example-card">
+            <div class="example-top">
+              <span class="chip engine">Free · Lightweight</span>
+              <span class="example-time">$0 forever</span>
+            </div>
+            <h3>Built for speed, privacy, and zero cost</h3>
+            <p>
+              Native Rust + Tauri v2 shell skips Electron bloat. Use offline
+              local Ollama, a free-tier key, or instant built-in rules.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Compact bottom download nudge -->
+      <section class="bottom-cta">
+        <div>
+          <h2>Open once, stay on top of every thread.</h2>
+          <p>Free download for macOS, Windows, and Linux — no account required.</p>
+        </div>
+        <a
+          class="btn-primary"
+          href="https://github.com/Wasay09/Recap/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Get Recap Free
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Recap · Free &amp; open source · Built with Tauri v2, Rust &amp; Svelte 5</span>
+      <div class="footer-links">
+        <a
+          href="https://github.com/Wasay09/Recap/releases"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          All Releases
+        </a>
+        <a
+          href="https://github.com/Wasay09/Recap"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Source on GitHub
+        </a>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

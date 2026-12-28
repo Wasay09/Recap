@@ -27,11 +27,24 @@ npm install
 npm run tauri dev
 ```
 
-To build a release binary:
+To build a release binary locally:
 
 ```bash
 npm run tauri build
 ```
+
+## Free Download Website (Vercel) & Auto-Built Installers ($0)
+
+End users never need `npm run tauri dev` or a terminal:
+
+1. **Publish real double-clickable installers (free on GitHub Actions):**
+   Push a version tag to GitHub:
+   ```bash
+   git tag v0.1.0 && git push origin v0.1.0
+   ```
+   `.github/workflows/release.yml` automatically builds macOS (`.dmg` for Apple Silicon & Intel), Windows (`.msi` / `.exe`), and Linux (`.AppImage` / `.deb`) installers and uploads them to **GitHub Releases**.
+2. **Host the download website (free on Vercel):**
+   Import `https://github.com/Wasay09/Recap` on [vercel.com](https://vercel.com/), set **Root Directory** to `website`, leave Framework Preset as **Other**, and click **Deploy**. Every download button automatically points to `releases/latest`.
 
 ## Connecting Real Outlook & Microsoft Teams ($0 Setup)
 

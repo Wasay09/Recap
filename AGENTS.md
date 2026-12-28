@@ -11,6 +11,8 @@ Lightweight, **100% free (\$0)**, Cluely-style transparent desktop HUD for proje
 | `src/` | Svelte 5 transparent HUD & pill (`src/CONTEXT.md`) |
 | `src-tauri/` | Rust backend: SQLite/FTS5, Keychain, \$0 AI (`src-tauri/CONTEXT.md`) |
 | `src-tauri/src/connectors/` | Modular connectors (`src-tauri/src/connectors/CONTEXT.md`) |
+| `website/` | Free static download site for Vercel (`website/CONTEXT.md`) |
+| `.github/workflows/release.yml` | Builds free `.dmg`, `.msi`/`.exe`, `.AppImage`/`.deb` on `v*` tag |
 | `DESIGN.md` | UI, translucent material & motion rules (Emil Kowalski + Apple Design) |
 | `README.md` | Local run instructions, free Entra setup, and Ollama setup |
 | `.agents/skills/` | Installed agent skills (`icm-architect` + `emilkowalski/skills`) |
