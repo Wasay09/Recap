@@ -5,6 +5,11 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to attach installers to (e.g. v0.1.0)"
+        required: true
+        default: "v0.1.0"
 
 permissions:
   contents: write
@@ -16,9 +21,7 @@ jobs:
       matrix:
         include:
           - platform: macos-latest
-            args: --target aarch64-apple-darwin
-          - platform: macos-latest
-            args: --target x86_64-apple-darwin
+            args: --target universal-apple-darwin
           - platform: ubuntu-22.04
             args: ""
           - platform: windows-latest
@@ -54,18 +57,27 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
+      - name: Resolve release tag
+        id: meta
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tag=${{ github.event.inputs.tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build and publish Tauri installers
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: ${{ github.ref_name }}
-          releaseName: "Recap ${{ github.ref_name }}"
+          tagName: ${{ steps.meta.outputs.tag }}
+          releaseName: "Recap ${{ steps.meta.outputs.tag }}"
           releaseBody: |
             Download the installer for your device below — just install and open, no terminal required.
 
-            - **macOS (Apple Silicon M1–M4):** `*_aarch64.dmg`
-            - **macOS (Intel):** `*_x64.dmg`
+            - **macOS (Apple Silicon & Intel):** `*_universal.dmg` (or `*_aarch64.dmg` / `*_x64.dmg`)
             - **Windows:** `*.msi` or `*_x64-setup.exe`
             - **Linux:** `*.AppImage` or `*.deb`
 

@@ -46,9 +46,14 @@
 
   function matchAssets(assets) {
     const find = (pred) => assets.find((a) => pred((a.name || "").toLowerCase())) || null;
+    const universalDmg = find((n) => n.endsWith(".dmg") && n.includes("universal"));
     return {
-      "mac-arm": find((n) => n.endsWith(".dmg") && (n.includes("aarch64") || n.includes("arm64"))),
-      "mac-intel": find((n) => n.endsWith(".dmg") && (n.includes("x64") || n.includes("x86_64"))),
+      "mac-arm":
+        find((n) => n.endsWith(".dmg") && (n.includes("aarch64") || n.includes("arm64"))) ||
+        universalDmg,
+      "mac-intel":
+        find((n) => n.endsWith(".dmg") && (n.includes("x64") || n.includes("x86_64"))) ||
+        universalDmg,
       windows:
         find((n) => n.endsWith(".exe") && n.includes("setup")) ||
         find((n) => n.endsWith(".msi")) ||
