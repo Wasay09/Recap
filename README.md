@@ -1,79 +1,45 @@
 # Recap
 
-A lightweight, **100% free**, Cluely-style transparent desktop HUD for project managers that summarizes what you missed while away across **Outlook** and **Microsoft Teams**.
+**Return already caught up.**
 
-Built with **Tauri v2 + Rust + Svelte 5** for minimal CPU/RAM usage, native frosted-glass vibrancy, and a tiny downloadable binary.
+Recap is a lightweight, **100% free** desktop overlay for project managers. It floats over any app in light, see-through glass and summarizes every **Outlook email** and **Microsoft Teams message** you missed while away.
 
-## Key Features
+---
 
-- **Cluely-Style Floating Overlay:** Frameless, translucent, draggable always-on-top glass HUD with adjustable opacity and a global hotkey (`Cmd + Shift + Space` on macOS, `Ctrl + Shift + Space` on Windows/Linux).
-- **Floating Pill Minimize (`—`):** Clicking the minimize button collapses the HUD into a tiny draggable pill displaying your urgent attention count; click it to expand back.
-- **Close to Menu Bar / Tray (`×`):** Keeps Recap quietly out of the way in your tray/menu bar.
-- **Outlook & Microsoft Teams Connector:** Read-only Microsoft Graph integration using OAuth 2.0 **Device Code Flow** ($0 backend cost). Demo Mode is enabled out of the box so you can preview immediately.
-- **100% Free ($0) Hybrid AI Engine:**
-  1. **Local Ollama** (default if installed — private, offline, unloads immediately after summarizing to save RAM).
-  2. **Free-Tier Cloud BYOK** (optional Google Gemini or Groq free-tier API key, stored in your OS Keychain).
-  3. **Instant Rust Extractive Fallback** (works immediately with zero AI installed and zero API keys).
-- **Local SQLite + FTS5 Cache:** Fast follow-up Quick Ask search, deterministic noise filtering, and OS Keychain secret storage (no plaintext tokens on disk).
+## Download
 
-## Development
+Get the latest installer directly from **https://recap-website-flame.vercel.app/**:
 
-Prerequisites:
-- Node.js 20+
-- Rust stable (`rustup`)
+- **macOS (Apple Silicon):** `Recap_*_aarch64.dmg`
+- **Windows (10 / 11):** `Recap_*_x64-setup.exe` *(or `.msi`)*
+- **Linux:** `Recap_*_amd64.AppImage` *(or `.deb` / `.rpm`)*
 
-```bash
-npm install
-npm run tauri dev
-```
+> **First-time open note:** Recap is free and doesn't use paid signing certificates.
+> - **macOS:** Drag Recap to **Applications**, then right-click → **Open** once (or allow it in **System Settings → Privacy & Security → Open Anyway**). If macOS says the app is damaged, run `xattr -cr /Applications/Recap.app` once in Terminal.
+> - **Windows:** If SmartScreen appears, click **More info → Run anyway** once.
 
-To build a release binary locally:
+---
 
-```bash
-npm run tauri build
-```
+## What It Does
 
-## Free Download Website (Vercel) & Auto-Built Installers ($0)
+- **Catch-up brief:** Shows *What You Missed*, *Needs Attention* (blockers, deadlines, `@mentions`), and *Key Points* with one-click links back to the original email or message.
+- **See-through floating window:** Draggable anywhere on screen, stays on top of whatever tool you're using, with adjustable transparency in Settings.
+- **Floating pill minimize (`—`):** Shrinks Recap into a tiny draggable pill displaying your urgent count. Click the pill anytime to open it back up.
+- **Quick shortcut:** Press **`Cmd + Shift + Space`** (macOS) or **`Ctrl + Shift + Space`** (Windows / Linux) to show or hide Recap instantly.
+- **Quick Ask:** Ask follow-up questions against your recent missed messages right from the bottom bar.
 
-End users never need `npm run tauri dev` or a terminal:
+---
 
-1. **Publish real double-clickable installers (free on GitHub Actions):**
-   Push a version tag to GitHub:
-   ```bash
-   git tag v0.1.0 && git push origin v0.1.0
-   ```
-   `.github/workflows/release.yml` automatically builds macOS (`.dmg` for Apple Silicon & Intel), Windows (`.msi` / `.exe`), and Linux (`.AppImage` / `.deb`) installers and uploads them to **GitHub Releases**.
-2. **Host the download website (free on Vercel):**
-   Import `https://github.com/Wasay09/Recap` on [vercel.com](https://vercel.com/), set **Root Directory** to `website`, leave Framework Preset as **Other**, and click **Deploy**. Every download button automatically points to `releases/latest`.
+## Getting Started
 
-## Connecting Real Outlook & Microsoft Teams ($0 Setup)
+1. **Open Recap** — Demo Data is turned on by default so you can explore the interface right away.
+2. **Connect your account** — Open the **Settings** gear icon, enter your Outlook / Microsoft Teams email, and click **Sign in with Microsoft** for read-only access.
+3. **Optional free AI upgrade** — Recap works out of the box with instant built-in summaries. For smarter offline summaries, install [Ollama](https://ollama.com/) (free) and run `ollama pull qwen2.5:3b`, or paste a free-tier Google Gemini or Groq API key in Settings.
 
-Microsoft does not allow any app to read a mailbox or Teams chats from *only* an email address without the user approving sign-in (for security). Instead, **you register one single free Microsoft Entra app once** for Recap, bake its public Client ID into `DEFAULT_MS_CLIENT_ID` in `src-tauri/src/connectors/microsoft.rs`, and then **every user who downloads Recap only enters their email address and clicks "Sign in with Microsoft"** (using OAuth 2.0 + PKCE loopback with `login_hint` — $0 backend cost).
+---
 
-One-time free developer setup:
-1. Go to the [Microsoft Entra Admin Center](https://entra.microsoft.com/) (free account works).
-2. **App registrations → New registration**:
-   - Name: `Recap`
-   - Supported account types: Accounts in any organizational directory and personal Microsoft accounts.
-   - Redirect URI: **Mobile and desktop applications** → `http://127.0.0.1`
-3. Under **Authentication → Advanced settings**, enable **Allow public client flows**.
-4. Under **API permissions → Add a permission → Microsoft Graph → Delegated permissions**, add:
-   - `User.Read`
-   - `Mail.Read`
-   - `Chat.Read`
-   - *(Optional, may require IT admin approval)* `ChannelMessage.Read.All`, `Team.ReadBasic.All`, `Channel.ReadBasic.All`
-5. Paste the **Application (Client) ID** into `DEFAULT_MS_CLIENT_ID` in `src-tauri/src/connectors/microsoft.rs` (or into Settings → Advanced during local testing).
+## Privacy & Cost
 
-## Adding Local AI ($0, Private, Offline)
-
-Install [Ollama](https://ollama.com/) (free) and pull a lightweight model:
-
-```bash
-ollama pull qwen2.5:3b
-```
-
-Recap auto-detects Ollama and unloads the model after summarizing (`keep_alive: "0"`) to keep RAM usage minimal.
-
-## Adding More Connectors Later
-
-All integrations implement the `SourceConnector` trait in `src-tauri/src/connectors/mod.rs`. Drop in a new module (e.g., `slack.rs`, `gmail.rs`, `jira.rs`, `linear.rs`, `asana.rs`, `notion.rs`) and register it in `lib.rs`.
+- **\$0 forever:** No subscriptions, no accounts, no paid servers.
+- **Read-only & local-first:** Recap never sends emails or messages on your behalf. Cached summaries stay on your device, and credentials are stored securely in your OS Keychain. Clear everything anytime with **Clear Cache** in Settings.
+- **Ultra-lightweight:** Built with native desktop technology so it uses minimal CPU and RAM while sitting idle.
